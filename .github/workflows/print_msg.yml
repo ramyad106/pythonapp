@@ -1,5 +1,5 @@
 
-name: Push Workflow
+name: Python Installation Workflow
 
 on:
   push:
@@ -7,12 +7,20 @@ on:
       - main
 
 jobs:
-  print-message:
+  install-python:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print Message
-        run: echo "Hello! Code has been pushed to GitHub."
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Print Another Message
-        run: echo "GitHub Actions workflow executed successfully!"
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Display Python Version
+        run: python --version
+
+      - name: Print Success Message
+        run: echo "Python installed successfully!"
