@@ -1,5 +1,5 @@
 
-name: Simple Push Workflow
+name: Push Workflow
 
 on:
   push:
