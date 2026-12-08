@@ -1,26 +1,38 @@
 
-name: Python Installation Workflow
+name: Ramya File Workflow
 
 on:
   push:
     branches:
       - main
+    paths:
+      - 'ramya.txt'
+
+permissions:
+  contents: write
 
 jobs:
-  install-python:
+  print-and-update:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Install Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+      - name: Print and Write Message
+        run: |
+          echo "Hi mallesh" | tee ramya.txt
 
-      - name: Display Python Version
-        run: python --version
+      - name: Push Updated File
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Print Success Message
-        run: echo "Python installed successfully!"
+          git add ramya.txt
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update ramya.txt with greeting"
+            git push
+          fi
