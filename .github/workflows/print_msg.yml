@@ -1,0 +1,18 @@
+
+name: Simple Push Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  print-message:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Message
+        run: echo "Hello! Code has been pushed to GitHub."
+
+      - name: Print Another Message
+        run: echo "GitHub Actions workflow executed successfully!"
